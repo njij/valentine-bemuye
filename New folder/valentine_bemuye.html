@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      color: white;
+      font-size: 16px;
+    }
+
+    #yes {
+      background: green;
+    }
+
+    #no {
+      background: red;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="img" src="https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif" />
+
+  <h1 id="question" style="animation: pulse 1.5s infinite;">
+    Will you be my Valentine,
+    <span style="color:pink;font-weight:bold;text-shadow:0 0 10px pink;">
+      bemuye
+    </span>? 💘
+  </h1>
+
+  <div>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const img = document.getElementById("img");
+    const question = document.getElementById("question");
+
+    const phrases = [
+      "No 💔",
+      "Pretty please? 🥺",
+      "One more chance?",
+      "Don't break my heart :(",
+      "Be nice 😭"
+    ];
+
+    let noClicks = 0;
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("click", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 300 - 150;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.innerText = phrases[Math.min(noClicks, phrases.length - 1)];
+      noClicks++;
+      yesBtn.style.fontSize = (16 + noClicks * 10) + "px";
+    }
+
+    yesBtn.addEventListener("click", () => {
+      img.src = "https://media.tenor.com/f1xnRxTRxLAAAAAj/bears-with-kisses-bg.gif";
+      question.innerHTML = "Yay!!! 💖🎉";
+      document.body.innerHTML += `<p style="font-size:22px;max-width:600px;">
+        Thank you for saying yes yene pretty smart doctor i love you so damn much
+      </p>`;
+      noBtn.remove();
+      yesBtn.remove();
+    });
+  </script>
+
+</body>
+</html>
